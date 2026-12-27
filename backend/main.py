@@ -1,6 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-
+import os
 from ai_service import solve_assignment
 
 # ---------------------------------------------------------
@@ -13,14 +13,14 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-# ---------------------------------------------------------
-# CORS CONFIGURATION
-# ---------------------------------------------------------
+FRONTEND_URLS = [
+    "http://localhost:5173",
+    "https://answerly-iota.vercel.app",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=FRONTEND_URLS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
